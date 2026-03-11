@@ -1,0 +1,178 @@
+:root {
+  --bg-color: #faf7f2;
+  --text-main: #5d4037;
+  --accent-warm: #d4a373;
+  --cell-fixed: #efebe9;
+  --cell-related: #fdf2e9;
+  --cell-selected: #8d6e63;
+  --conflict-color: #e57373;
+  --grid-border: #4e342e;
+}
+
+/* Global Reset for better sizing */
+* {
+  box-sizing: border-box;
+}
+
+.sudoku-page-wrapper {
+  background: var(--bg-color);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px; /* Smaller padding for mobile */
+}
+
+.sudoku-container {
+  width: 100%;
+  max-width: 480px; /* Maximum size on desktop */
+  margin: 0 auto;
+}
+
+.header-section {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.game-title {
+  color: var(--text-main) !important;
+  font-family: "Quicksand", sans-serif;
+  margin-bottom: 12px !important;
+  font-size: clamp(1.5rem, 5vw, 2rem) !important;
+}
+
+.custom-segmented {
+  background: #e7e0d7 !important;
+  padding: 4px !important;
+  border-radius: 20px !important;
+}
+
+.sudoku-card {
+  border-radius: 24px !important;
+  box-shadow: 0 10px 30px rgba(93, 64, 55, 0.08) !important;
+  padding: 8px !important;
+}
+
+/* Responsive Grid Logic */
+.sudoku-grid-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.sudoku-grid {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* Keeps the grid perfectly square */
+  border: 3px solid var(--grid-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--grid-border);
+}
+
+.sudoku-row {
+  display: flex;
+  height: 11.111%; /* Exactly 1/9th of the grid height */
+}
+
+.sudoku-cell {
+  flex: 1; /* Distribute width equally */
+  height: 100%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  color: var(--text-main);
+  border: 0.5px solid #ece0d1;
+  user-select: none;
+}
+
+.sudoku-cell span {
+  font-size: clamp(16px, 5vw, 22px);
+  font-weight: 500;
+}
+
+.sudoku-cell.fixed {
+  background-color: var(--cell-fixed);
+  color: #3e2723;
+  cursor: default;
+}
+
+.sudoku-cell.fixed span {
+  font-weight: 800;
+}
+
+.sudoku-cell.related {
+  background-color: var(--cell-related);
+}
+
+.sudoku-cell.selected {
+  background-color: var(--cell-selected) !important;
+  color: white !important;
+  transform: scale(1.08);
+  z-index: 10;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(141, 110, 99, 0.3);
+}
+
+.sudoku-cell.conflict {
+  color: var(--conflict-color) !important;
+  background-color: #fff1f0;
+}
+
+/* Thicker borders for 3x3 subgrids */
+.border-bottom {
+  border-bottom: 3px solid var(--grid-border);
+}
+.border-right {
+  border-right: 3px solid var(--grid-border);
+}
+
+/* Keypad Adjustments */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.key-btn {
+  height: clamp(40px, 12vw, 50px) !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  border: 2px solid #e7e0d7 !important;
+  font-size: clamp(14px, 4vw, 18px) !important;
+  width: 100% !important;
+}
+
+.key-btn:hover {
+  border-color: var(--accent-warm) !important;
+  color: var(--accent-warm) !important;
+}
+
+.action-buttons {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Mobile-specific tweaks */
+@media (max-width: 380px) {
+  .sudoku-card {
+    padding: 4px !important;
+  }
+  .keypad {
+    gap: 4px;
+  }
+  .sudoku-grid {
+    border-width: 2px;
+  }
+  .border-bottom {
+    border-bottom-width: 2px;
+  }
+  .border-right {
+    border-right-width: 2px;
+  }
+}
